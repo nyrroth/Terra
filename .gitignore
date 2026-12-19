@@ -1,0 +1,8 @@
+node_modules/
+.agent-s-runtime/
+dist/
+.vite/
+.vs/
+src-tauri/target/
+.env
+*.log

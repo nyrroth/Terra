@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Terra",
+  "version": "1.0.0",
+  "identifier": "com.terra.ai",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Terra — Personal AI Workspace",
+        "width": 1480,
+        "height": 940,
+        "minWidth": 1080,
+        "minHeight": 700,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost data: blob: https: http:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:11434 http://127.0.0.1:31415 http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; frame-src http://localhost:* http://127.0.0.1:* https://localhost:* https:;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "resources": {
+      "resources/agent-s/bridge.py": "agent-s/bridge.py",
+      "../scripts/playwright-worker.mjs": "scripts/playwright-worker.mjs",
+      "../node_modules/playwright-core": "node_modules/playwright-core"
+    },
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.png", "icons/icon.ico"]
+  }
+}
